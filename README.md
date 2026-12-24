@@ -4,10 +4,10 @@ Asisten menulis cerita. Ia membaca dan menulis langsung di proyek MODO-mu, memak
 
 Ada dua bentuk, dengan AI yang sama:
 
-- **Aplikasi desktop** untuk Windows: [stoodio.qmodo.co/download](https://stoodio.qmodo.co/download). Semua proyekmu bisa dibaca dan diubah di dalamnya, juga tanpa internet.
+- **Aplikasi desktop** untuk Windows dan Linux: [stoodio.qmodo.co/download](https://stoodio.qmodo.co/download). Isinya MODO yang sama dengan di browser, dengan AI di sampingnya dan salinan proyek untuk dipakai tanpa internet.
 - **Terminal** untuk Windows, Mac, dan Linux: [stoodio.qmodo.co/download/cli](https://stoodio.qmodo.co/download/cli)
 
-Aplikasi desktop hanya terbuka setelah kamu masuk dengan akun MODO.
+Aplikasi desktop hanya bisa dipakai setelah kamu masuk dengan akun MODO. Belum punya? [Minta akses lewat WhatsApp](https://stoodio.qmodo.co/auth?tab=register).
 
 ## Mulai di terminal
 
@@ -33,19 +33,25 @@ Setelah itu tulis saja permintaanmu, atau mulai dari salah satu perintah ini:
 
 - **Dengan akun langganan:** ChatGPT, GitHub Copilot, Google AI Ultra, Kimi, Grok, Meta.
 - **Dengan kunci API:** Claude, Gemini, OpenAI, dan puluhan lainnya.
-- **Langganan Claude (Pro, Max, Team):** sambungkan MODO dari dalam Claude, lewat MODO › Pengaturan › Sambungkan AI. Anthropic tidak mengizinkan aplikasi lain memakai login Claude.
+- **Langganan Claude (Pro, Max, Team):** di aplikasi desktop, pilih Claude. Claude Code milikmu terbuka di jendelanya sendiri dan sudah tersambung ke MODO; loginnya di sana. Bisa juga lewat claude.ai, dari MODO › Pengaturan › Sambungkan AI. Anthropic tidak mengizinkan aplikasi lain menampung login Claude.
 
 ## Yang dijaga
 
 - MODO Agent tidak bisa mengubah file atau menjalankan program di komputermu. Kalau mau membaca sebuah file, ia bertanya dulu.
 - Menghapus isi proyek selalu bertanya dulu.
 - Login dan riwayat percakapan disimpan di folder `.modo-agent` di komputermu.
-- Aplikasi desktop juga menyimpan salinan proyekmu di folder itu. Salinannya dihapus begitu kamu keluar dari MODO di aplikasinya.
-- Tanpa internet, aplikasi desktop tetap terbuka sampai 30 hari sejak terakhir tersambung.
+- Aplikasi desktop juga menyimpan salinan proyekmu di folder itu. Salinannya dihapus begitu kamu keluar dari MODO lewat panel AI.
+- Tanpa internet, salinan proyek tetap bisa dibuka sampai 30 hari sejak terakhir tersambung.
 - Putuskan kapan saja lewat MODO › Pengaturan › Sambungkan AI.
 
-## Memasang di Windows
+## Memasang
 
-Unduh `MODO-Agent-Setup-0.1.0.exe` dari [Releases](https://github.com/Aisac-Indonesia/modo-agent/releases), lalu buka. Aplikasinya belum punya tanda tangan digital, jadi Windows bisa menampilkan peringatan: klik **More info**, lalu **Run anyway**. SHA-256 berkasnya ada di halaman rilis.
+Unduh berkasnya dari [Releases](https://github.com/Aisac-Indonesia/modo-agent/releases/latest), lalu buka.
+
+- **Windows 10 dan 11:** `MODO-Agent-Setup-….exe`. Aplikasinya belum punya tanda tangan digital, jadi Windows bisa menampilkan peringatan: klik **More info**, lalu **Run anyway**.
+- **Ubuntu, Debian, dan turunannya:** berkas `.deb`, lalu tekan **Install**.
+- **Linux lain:** berkas `.AppImage`. Izinkan berkasnya dijalankan, lalu buka.
+
+SHA-256 tiap berkas ada di halaman rilisnya. Paket Linux dibuat dari pemasang Windows yang sama, lihat [`linux/repack.mjs`](linux/repack.mjs).
 
 Dibangun di atas [Pi](https://pi.dev) (MIT), lihat `THIRD-PARTY.md`.
