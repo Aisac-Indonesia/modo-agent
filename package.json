@@ -1,0 +1,28 @@
+{
+  "name": "modo-agent",
+  "productName": "MODO Agent",
+  "version": "0.2.0",
+  "private": true,
+  "description": "MODO di jendela sendiri, dengan AI yang sudah kamu langgani di sampingnya",
+  "homepage": "https://stoodio.qmodo.co/download",
+  "author": "MODO <344149655+aisac-id@users.noreply.github.com>",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@electron/asar": "4.3.4",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "co.qmodo.agent",
+    "copyright": "MODO",
+    "directories": { "output": "out", "buildResources": "linux" },
+    "linux": {
+      "target": ["deb", "AppImage"],
+      "executableName": "modo-agent",
+      "icon": "linux/icon.png",
+      "category": "Office",
+      "synopsis": "MODO dengan AI yang sudah kamu langgani",
+      "artifactName": "MODO-Agent-${version}-linux-x64.${ext}"
+    }
+  }
+}

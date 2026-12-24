@@ -1,0 +1,63 @@
+# Makes the Linux packages from the Windows installer of the same release.
+name: Linux
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Add the packages to the release
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Read the version
+        run: echo "VERSION=$(node -p 'require("./package.json").version')" >> "$GITHUB_ENV"
+      - name: Get the released app and the tools
+        run: |
+          gh release download "v$VERSION" --pattern "MODO-Agent-Setup-$VERSION.exe" --dir download
+          npm install --no-audit --no-fund
+      - name: Put it together
+        run: |
+          node linux/repack.mjs "download/MODO-Agent-Setup-$VERSION.exe"
+          npx electron-builder --linux --x64 --prepackaged stage --publish never
+          cd out && sha256sum *.deb *.AppImage | tee SHA256.txt
+      - name: Install and open it
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb imagemagick "./out/MODO-Agent-$VERSION-linux-x64.deb"
+          mkdir -p shots
+          try() {
+            name=$1; shift
+            timeout --preserve-status -k 5 45 xvfb-run -a -s "-screen 0 1440x900x24" bash -c '
+              "${@:2}" > "shots/$1.log" 2>&1 & app=$!
+              sleep 30
+              import -window root "shots/$1.png"
+              kill -0 $app && echo "$1 is open" && kill $app
+            ' _ "$name" "$@"
+          }
+          try deb modo-agent
+          chmod +x out/*.AppImage
+          APPIMAGE_EXTRACT_AND_RUN=1 try appimage "./out/MODO-Agent-$VERSION-linux-x64.AppImage"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux
+          path: |
+            shots
+            out/SHA256.txt
+      - name: Add to the release
+        if: inputs.upload
+        run: gh release upload "v$VERSION" out/*.deb out/*.AppImage --clobber
