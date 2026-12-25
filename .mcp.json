@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "modo-agent": { "command": "node", "args": ["mcp/user.mjs"] },
+    "modo-agent-admin": { "command": "node", "args": ["mcp/admin.mjs"] }
+  }
+}

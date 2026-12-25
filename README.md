@@ -55,3 +55,7 @@ Unduh berkasnya dari [Releases](https://github.com/Aisac-Indonesia/modo-agent/re
 SHA-256 tiap berkas ada di halaman rilisnya. Paket Linux dibuat dari pemasang Windows yang sama, lihat [`linux/repack.mjs`](linux/repack.mjs).
 
 Dibangun di atas [Pi](https://pi.dev) (MIT), lihat `THIRD-PARTY.md`.
+
+## MCP (Claude dan aplikasi AI lain)
+
+Folder `mcp/` berisi dua server MCP lokal tentang aplikasi ini: `modo-agent` untuk pengguna dan `modo-agent-admin` untuk pengelola. Cara menyambungkannya ada di [`mcp/README.md`](mcp/README.md). Proyek dan cerita MODO sendiri dibuka lewat server MCP situs MODO, bukan lewat sini.
