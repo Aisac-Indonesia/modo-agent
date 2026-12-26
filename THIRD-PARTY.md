@@ -29,6 +29,7 @@ SOFTWARE.
 The desktop app also contains:
 
 - Electron (https://github.com/electron/electron), MIT. Its licence and Chromium's are in the installed app as `LICENSE.electron.txt` and `LICENSES.chromium.html`.
+- electron-updater (https://github.com/electron-userland/electron-builder), MIT. Its licence is in its folder in the installed app.
 - marked (https://github.com/markedjs/marked), MIT. The licence is named at the top of `app/vendor/marked.umd.js`.
 - Plus Jakarta Sans, Courier Prime and Literata, SIL Open Font License 1.1, see `app/fonts/OFL.txt`, `OFL-CourierPrime.txt` and `OFL-Literata.txt`.
 - Icons from Lucide (https://github.com/lucide-icons/lucide), in `app/app.js` and `app/vendor/modo.js`:

@@ -32,8 +32,9 @@ Setelah itu tulis saja permintaanmu, atau mulai dari salah satu perintah ini:
 ## AI yang bisa dipakai
 
 - **Dengan akun langganan:** ChatGPT, GitHub Copilot, Google AI Ultra, Kimi, Grok, Meta.
+- **Di aplikasi desktop juga:** Claude (Pro, Max, Team), Google Gemini lewat Antigravity, Cursor, Kiro, Qwen Code, OpenCode, dan agen lain. Beberapa akun bisa tersimpan sekaligus; kamu yang memilih akun dan model yang menjawab.
 - **Dengan kunci API:** Claude, Gemini, OpenAI, dan puluhan lainnya.
-- **Langganan Claude (Pro, Max, Team):** di aplikasi desktop, pilih Claude. Claude Code milikmu terbuka di jendelanya sendiri dan sudah tersambung ke MODO; loginnya di sana. Bisa juga lewat claude.ai, dari MODO › Pengaturan › Sambungkan AI. Anthropic tidak mengizinkan aplikasi lain menampung login Claude.
+- **Langganan Claude:** aplikasi desktop menjalankan Claude Code dari Anthropic di balik layar. Kamu masuk di halaman Anthropic sendiri, dan MODO tidak memegang login itu. Di terminal, sambungkan MODO ke Claude Code. Bisa juga lewat claude.ai, dari MODO › Pengaturan › Sambungkan AI.
 
 ## Yang dijaga
 
@@ -51,6 +52,8 @@ Unduh berkasnya dari [Releases](https://github.com/Aisac-Indonesia/modo-agent/re
 - **Windows 10 dan 11:** `MODO-Agent-Setup-….exe`. Aplikasinya belum punya tanda tangan digital, jadi Windows bisa menampilkan peringatan: klik **More info**, lalu **Run anyway**.
 - **Ubuntu, Debian, dan turunannya:** berkas `.deb`, lalu tekan **Install**.
 - **Linux lain:** berkas `.AppImage`. Izinkan berkasnya dijalankan, lalu buka.
+
+**Versi baru:** mulai 0.3.0 di Windows, tombol **Perbarui** muncul sendiri di bagian atas jendela. Di Linux, atau dari versi yang lebih lama, unduh lagi dan pasang di atas yang lama. Proyek, percakapan, dan login tetap ada.
 
 SHA-256 tiap berkas ada di halaman rilisnya. Paket Linux dibuat dari pemasang Windows yang sama, lihat [`linux/repack.mjs`](linux/repack.mjs).
 
