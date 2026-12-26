@@ -34,6 +34,7 @@ Setelah itu tulis saja permintaanmu, atau mulai dari salah satu perintah ini:
 - **Dengan akun langganan:** ChatGPT, GitHub Copilot, Google AI Ultra, Kimi, Grok, Meta.
 - **Di aplikasi desktop juga:** Claude (Pro, Max, Team), Google Gemini lewat Antigravity, Cursor, Kiro, Qwen Code, OpenCode, dan agen lain. Beberapa akun bisa tersimpan sekaligus; kamu yang memilih akun dan model yang menjawab.
 - **Dengan kunci API:** Claude, Gemini, OpenAI, dan puluhan lainnya.
+- **Untuk gambar dan video, di aplikasi desktop:** Model Studio Token Plan (kunci `sk-sp-…`) dan Qoder (token `pt-…`). Hasilnya bisa disimpan ke karakter, adegan, atau tempat lain di proyekmu.
 - **Langganan Claude:** aplikasi desktop menjalankan Claude Code dari Anthropic di balik layar. Kamu masuk di halaman Anthropic sendiri, dan MODO tidak memegang login itu. Di terminal, sambungkan MODO ke Claude Code. Bisa juga lewat claude.ai, dari MODO › Pengaturan › Sambungkan AI.
 
 ## Yang dijaga
@@ -41,6 +42,7 @@ Setelah itu tulis saja permintaanmu, atau mulai dari salah satu perintah ini:
 - MODO Agent tidak bisa mengubah file atau menjalankan program di komputermu. Kalau mau membaca sebuah file, ia bertanya dulu.
 - Menghapus isi proyek selalu bertanya dulu.
 - Login dan riwayat percakapan disimpan di folder `.modo-agent` di komputermu.
+- Kunci Model Studio dan token Qoder disimpan terkunci di komputermu, dan tidak dikirim ke MODO.
 - Aplikasi desktop juga menyimpan salinan proyekmu di folder itu. Salinannya dihapus begitu kamu keluar dari MODO lewat panel AI.
 - Tanpa internet, salinan proyek tetap bisa dibuka sampai 30 hari sejak terakhir tersambung.
 - Putuskan kapan saja lewat MODO › Pengaturan › Sambungkan AI.
